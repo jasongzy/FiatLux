@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111110" />
+    <title>FiatLux — Video Relighting with Lightgrams and Reciprocal Illumination Learning</title>
+    <meta
+      name="description"
+      content="FiatLux is an interactive video relighting system. Design lighting in a real-time proxy shader, then use its lightgram to guide the relit video."
+    />
+    <meta property="og:title" content="FiatLux — Video Relighting with Lightgrams" />
+    <meta
+      property="og:description"
+      content="Explore FiatLux relighting showcases, learn how lightgrams work, and watch the project video."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasongzy.github.io/FiatLux/" />
+    <meta
+      property="og:image"
+      content="https://jasongzy.github.io/FiatLux/assets/images/hero.webp"
+    />
+    <meta
+      name="citation_title"
+      content="FiatLux: Video Relighting with Lightgrams and Reciprocal Illumination Learning"
+    />
+    <meta name="citation_author" content="Zhiyang Guo" />
+    <meta name="citation_author" content="Yanni Zhang" />
+    <meta name="citation_author" content="Hanlei Guo" />
+    <meta name="citation_author" content="Haolin Lu" />
+    <meta name="citation_author" content="Alan Zhao" />
+    <meta name="citation_author" content="Ran Zhang" />
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+    <link
+      rel="preload"
+      href="assets/fonts/fiatlux-bricolage.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead" id="top">
+      <div class="container head-inner">
+        <a class="brand" href="#top" aria-label="FiatLux home">
+          <span class="sun" aria-hidden="true"></span>
+          <span class="wordmark">Fiat<span>Lux</span></span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#studies">Showcases</a>
+          <a href="#method">Method</a>
+          <a href="#film">Video</a>
+          <a class="nav-paper" href="https://arxiv.org/abs/ARXIV_ID">
+            Paper
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="project-title">
+        <picture class="hero-visual">
+          <source media="(max-width: 660px)" srcset="assets/images/hero-mobile.webp" />
+          <img
+            src="assets/images/hero.webp"
+            width="1376"
+            height="736"
+            fetchpriority="high"
+            alt="A diagonal split across the same portrait shows the source on the left and the FiatLux relighting on the right."
+          />
+        </picture>
+        <div class="hero-shade"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="project-title" class="wordmark">Fiat<span>Lux</span></h1>
+            <p class="paper-title">
+              Video Relighting with Lightgrams
+              <br class="wide-break" />
+              and Reciprocal Illumination Learning
+            </p>
+            <div class="byline" role="group" aria-label="Authors">
+              <span><a href="https://jasongzy.github.io/">Zhiyang Guo</a><sup>1*</sup></span>
+              <span>Yanni Zhang<sup>1*&#8239;†</sup></span>
+              <span>Hanlei Guo<sup>1*</sup></span>
+              <span><a href="https://suikasibyl.github.io/">Haolin Lu</a><sup>1,2</sup></span>
+              <span>Alan Zhao<sup>1</sup></span>
+              <span><a href="https://www.ran-zhang.com/">Ran Zhang</a><sup>1&#8239;✉</sup></span>
+            </div>
+            <p class="affiliations">
+              <span><sup>1</sup> Tencent</span>
+              <span><sup>2</sup> University of California</span>
+              <span class="author-notes">
+                <span>* Equal contribution</span>
+                <span>† Project lead</span>
+                <span>✉ Corresponding author</span>
+              </span>
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://arxiv.org/pdf/ARXIV_ID">
+                <span class="doc-icon" aria-hidden="true"></span>
+                Read paper
+              </a>
+              <a class="button secondary" href="#film">
+                <span class="play-icon" aria-hidden="true"></span>
+                Watch video
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="studies" class="section showcases">
+        <div class="container">
+          <div class="section-head">
+            <h2>Showcases</h2>
+            <p>Explore the source video, target lightgram, and relit output in sync.</p>
+          </div>
+          <div class="showcase-list" role="group" aria-label="Choose a showcase">
+            <a
+              class="showcase-option"
+              href="assets/showcases/projected-text/clip.mp4"
+              data-poster="assets/showcases/projected-text/poster.webp"
+              data-caption="A textured area light projects the word “FiatLux” in green across the staircase."
+              data-lightgram-note="with trace viz"
+              aria-current="true"
+            >
+              <img
+                src="assets/showcases/projected-text/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Textured area light · projected text</strong>
+                <small>Full-body shot</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/key-and-fill/clip.mp4"
+              data-poster="assets/showcases/key-and-fill/poster.webp"
+              data-caption="A warm key light and a cool fill light illuminate opposite sides of the face."
+              data-lightgram-note="with trace viz"
+            >
+              <img
+                src="assets/showcases/key-and-fill/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Key-and-fill area lights</strong>
+                <small>Close-up portrait</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/point-light/clip.mp4"
+              data-poster="assets/showcases/point-light/poster.webp"
+              data-caption="A moving blue point light shifts the shadows across the subject’s face."
+              data-lightgram-note="with trace viz"
+            >
+              <img
+                src="assets/showcases/point-light/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Moving point light</strong>
+                <small>Upper-body portrait</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/amber-point/clip.mp4"
+              data-poster="assets/showcases/amber-point/poster.webp"
+              data-caption="A moving amber point light shifts the shadow across the face."
+              data-lightgram-note="with trace viz"
+            >
+              <img
+                src="assets/showcases/amber-point/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Moving amber point light</strong>
+                <small>Upper-body portrait</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/counter-portrait/clip.mp4"
+              data-poster="assets/showcases/counter-portrait/poster.webp"
+              data-caption="Two point lights change color across the subject’s face and the room behind her."
+              data-lightgram-note="with trace viz"
+            >
+              <img
+                src="assets/showcases/counter-portrait/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Color-changing point lights</strong>
+                <small>Medium shot</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/blinds/clip.mp4"
+              data-poster="assets/showcases/blinds/poster.webp"
+              data-caption="A textured area light casts the striped shadows of window blinds across two figures."
+              data-lightgram-note="with trace viz"
+            >
+              <img
+                src="assets/showcases/blinds/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Textured area light · window-blind shadows</strong>
+                <small>Medium two-shot</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/photo-wall/clip.mp4"
+              data-poster="assets/showcases/photo-wall/poster.webp"
+              data-caption="A blue area light sweeps across a wall of framed photographs."
+              data-lightgram-note="with trace viz"
+            >
+              <img
+                src="assets/showcases/photo-wall/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Sweeping area light</strong>
+                <small>Interior scene</small>
+              </span>
+            </a>
+            <a
+              class="showcase-option"
+              href="assets/showcases/neutral-environment/clip.mp4"
+              data-poster="assets/showcases/neutral-environment/poster.webp"
+              data-caption="A neutral environment map lights one side of the face and leaves the other in shadow."
+              data-lightgram-note="with material balls"
+              data-probes="neutral-probes"
+            >
+              <img
+                src="assets/showcases/neutral-environment/thumbnail.webp"
+                alt=""
+                loading="lazy"
+                width="64"
+                height="42"
+              />
+              <span>
+                <strong>Neutral environment map lighting</strong>
+                <small>Upper-body portrait</small>
+              </span>
+            </a>
+          </div>
+          <figure class="showcase-player">
+            <div class="showcase-screen">
+              <video
+                id="showcase-video"
+                poster="assets/showcases/projected-text/poster.webp"
+                width="1448"
+                height="544"
+                preload="none"
+                muted
+                loop
+                playsinline
+                aria-label="Textured area light · projected text. Synchronized source, lightgram, and relit output"
+              ></video>
+              <span class="frame-tag source-tag">Source</span>
+              <span class="frame-tag gram-tag">Lightgram (with trace viz)</span>
+              <img
+                class="light-probes"
+                id="neutral-probes"
+                src="assets/showcases/neutral-environment/light-probes.webp"
+                alt="Neutral environment map on a diffuse sphere (left) and a mirror sphere (right)"
+                width="400"
+                height="192"
+                loading="lazy"
+                hidden
+              />
+              <span class="frame-tag result-tag">
+                <i></i>
+                FiatLux
+              </span>
+            </div>
+            <figcaption class="showcase-bar">
+              <button
+                type="button"
+                id="showcase-toggle"
+                class="showcase-control"
+                aria-controls="showcase-video"
+                hidden
+              >
+                <span class="play-icon" aria-hidden="true"></span>
+                <span id="play-label">Play clip</span>
+              </button>
+              <a
+                id="showcase-link"
+                class="showcase-control"
+                href="assets/showcases/projected-text/clip.mp4"
+              >
+                Open clip
+              </a>
+              <span id="showcase-caption"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section method" id="method">
+        <div class="container">
+          <div class="section-head">
+            <h2>Method</h2>
+            <p>
+              A <em>lightgram</em> records how direct light falls on a proxy surface with a standardized material. It
+              links the real-time lighting preview to the model that relights the video.
+            </p>
+          </div>
+          <figure class="method-figure">
+            <a
+              href="assets/images/method.webp"
+              aria-label="Open the full-resolution method diagram"
+            >
+              <img
+                src="assets/images/method.webp"
+                alt="FiatLux method overview. Source frames and user-defined lights feed a proxy renderer. An in-context Transformer combines source and lightgram tokens, with interleaved RoPE alignment and three stages of reciprocal illumination learning."
+                width="1996"
+                height="808"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </figure>
+          <div class="method-notes">
+            <article>
+              <h3>Interactive lighting control</h3>
+              <p>
+                Place and animate lights on a screen-space proxy built from estimated depth and
+                normals. Its real-time shader previews the edit and renders a pixel-aligned video of
+                the direct lighting.
+              </p>
+            </article>
+            <article>
+              <h3>Aligned video generation</h3>
+              <p>
+                The source and the target lightgram condition an in-context video Transformer.
+                Interleaved rotary embeddings align corresponding tokens across space and time.
+              </p>
+            </article>
+            <article>
+              <h3>Reciprocal illumination</h3>
+              <p>
+                The model learns to replace lighting, extract lightgrams, and add or subtract light.
+                A three-stage curriculum moves from synthetic lighting pairs to real-world videos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="film">
+        <div class="container">
+          <div class="section-head">
+            <h2>Video</h2>
+            <p>
+              Follow a lighting edit from the real-time preview to the final shot, then see how
+              different methods relight the same scene.
+            </p>
+          </div>
+          <video
+            id="project-video"
+            class="project-video"
+            controls
+            playsinline
+            preload="none"
+            poster="assets/video/poster.webp"
+            width="1920"
+            height="1080"
+            aria-label="FiatLux project video"
+          >
+            <source src="assets/video/fiatlux.webm" type='video/webm; codecs="vp9, opus"' />
+            <source src="assets/video/fiatlux-720.mp4" type="video/mp4" />
+            <a href="assets/video/fiatlux-720.mp4">Open the video</a>
+          </video>
+          <div class="chapters" role="group" aria-label="Video chapters" hidden>
+            <button type="button" aria-controls="project-video" data-time="26">
+              <time datetime="PT26S">00:26</time>
+              Interactive lighting design
+            </button>
+            <button type="button" aria-controls="project-video" data-time="63.058">
+              <time datetime="PT63S">01:03</time>
+              Relighting controls
+            </button>
+            <button type="button" aria-controls="project-video" data-time="78.35">
+              <time datetime="PT78S">01:18</time>
+              Showcases
+            </button>
+            <button type="button" aria-controls="project-video" data-time="153.975">
+              <time datetime="PT154S">02:34</time>
+              Method comparisons
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="bibtex" class="section citation" aria-labelledby="citation-title">
+        <div class="container">
+          <div class="citation-head">
+            <h2 id="citation-title">Citation</h2>
+            <button
+              id="copy-citation"
+              class="button secondary"
+              type="button"
+              aria-live="polite"
+              hidden
+            >
+              Copy BibTeX
+            </button>
+          </div>
+          <pre><code id="citation-entry">@article{fiatlux2026,
+  title   = {{FiatLux}: Video Relighting with Lightgrams and Reciprocal Illumination Learning},
+  author  = {Guo, Zhiyang and Zhang, Yanni and Guo, Hanlei and Lu, Haolin and Zhao, Alan and Zhang, Ran},
+  journal = {arXiv preprint arXiv:ARXIV_ID},
+  year    = {2026}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container footer-inner">
+        <a class="brand" href="#top" aria-label="FiatLux home">
+          <span class="sun" aria-hidden="true"></span>
+          <span class="wordmark">Fiat<span>Lux</span></span>
+        </a>
+        <div>
+          <a href="#top">
+            Back to top
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
