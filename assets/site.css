@@ -124,14 +124,13 @@ h3 {
   background: var(--gold);
   box-shadow: 0 0 0 1.6px var(--ink);
 }
-.head-inner nav,
-.footer-inner > div {
+.head-inner nav {
   display: flex;
   align-items: center;
   gap: 32px;
 }
 .head-inner nav a,
-footer div > div a {
+.back-to-top {
   font-size: 13px;
   font-weight: 500;
   color: #d1cfc7;
@@ -142,14 +141,25 @@ footer a:hover {
   color: var(--gold);
 }
 .head-inner nav .nav-paper {
-  color: var(--text);
-  border-left: 1px solid #44443e;
-  padding: 0 0 0 28px;
+  padding-left: 28px;
+  background: linear-gradient(var(--line), var(--line)) left center / 1px 1.25em no-repeat;
 }
-.nav-paper span,
-.footer-inner > div a span {
-  margin-left: 4px;
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.link-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
   color: var(--gold);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .hero {
@@ -600,12 +610,29 @@ h3 {
 footer {
   background: var(--ink);
   border-top: 1px solid var(--line);
-  padding: 28px 0;
 }
+.footer-contact,
 .footer-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+.footer-contact {
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.footer-contact p {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+}
+.footer-contact p .link-icon {
+  height: 1lh;
+}
+.footer-inner {
+  padding-block: 12px;
 }
 footer .brand {
   font-size: 22px;
@@ -815,31 +842,19 @@ footer .sun {
   .chapters time {
     font-size: 10px;
   }
-  .footer-inner > div {
-    gap: 16px;
-  }
 }
-@media (max-width: 380px) {
+@media (max-width: 460px) {
   .head-inner {
-    width: calc(100% - 24px);
-  }
-  .head-inner .brand {
-    font-size: 20px;
-    gap: 5px;
+    flex-direction: column;
+    padding-top: 10px;
   }
   .head-inner nav {
-    gap: 7px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
   }
   .head-inner nav .nav-paper {
-    padding-left: 7px;
-  }
-}
-@media (max-width: 350px) {
-  .head-inner nav {
-    gap: 5px;
-  }
-  .nav-paper span {
-    display: none;
+    padding-left: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
