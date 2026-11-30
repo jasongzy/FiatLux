@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/ARXIV_ID"><img src="https://img.shields.io/badge/arXiv-ARXIV__ID-b31b1b.svg" alt="arXiv: ARXIV_ID"></a>
+  <a href="https://arxiv.org/abs/2611.35735"><img src="https://img.shields.io/badge/arXiv-2611.35735-b31b1b.svg" alt="arXiv: 2611.35735"></a>
   <a href="https://jasongzy.github.io/FiatLux/"><img src="https://img.shields.io/badge/Project-Page-green" alt="Project Page"></a>
 </p>
 
@@ -28,7 +28,7 @@
 @article{fiatlux2026,
   title   = {{FiatLux}: Video Relighting with Lightgrams and Reciprocal Illumination Learning},
   author  = {Guo, Zhiyang and Zhang, Yanni and Guo, Hanlei and Lu, Haolin and Zhao, Alan and Zhang, Ran},
-  journal = {arXiv preprint arXiv:ARXIV_ID},
+  journal = {arXiv preprint arXiv:2611.35735},
   year    = {2026}
 }
 ```
