@@ -170,7 +170,40 @@ function initCitation() {
   button.hidden = false;
 }
 
+function initContact() {
+  const overlay = document.querySelector(".contact-overlay");
+  const dialog = document.querySelector("#contact-dialog");
+  const trigger = document.querySelector('[aria-controls="contact-dialog"]');
+  const close = dialog.querySelector(".dialog-close");
+  const background = [...document.body.children].filter((element) => element !== overlay);
+  dialog.append(document.querySelector(".footer-contact").cloneNode(true));
+  const email = dialog.querySelector("a");
+
+  function setOpen(open) {
+    overlay.hidden = !open;
+    for (const element of background) element.inert = open;
+    (open ? close : trigger).focus({ preventScroll: true });
+  }
+
+  trigger.addEventListener("click", () => setOpen(true));
+  close.addEventListener("click", () => setOpen(false));
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) setOpen(false);
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+    if (event.key !== "Tab") return;
+    const edge = event.shiftKey ? close : email;
+    if (document.activeElement === edge) {
+      event.preventDefault();
+      (event.shiftKey ? email : close).focus();
+    }
+  });
+  trigger.hidden = false;
+}
+
 const projectVideo = document.querySelector("#project-video");
 initShowcases(projectVideo);
 initChapters(projectVideo);
 initCitation();
+initContact();

@@ -260,6 +260,8 @@ sup {
 }
 .hero-actions {
   display: flex;
+  width: max-content;
+  max-width: calc(100vw - 36px);
   gap: 11px;
   flex-wrap: wrap;
   margin-top: 29px;
@@ -278,6 +280,10 @@ sup {
     background 0.18s,
     color 0.18s,
     border-color 0.18s;
+}
+button.button {
+  font-family: inherit;
+  cursor: pointer;
 }
 .primary {
   background: var(--gold);
@@ -585,10 +591,6 @@ h3 {
   gap: 16px;
   margin-bottom: 20px;
 }
-.citation-head button {
-  font-family: inherit;
-  cursor: pointer;
-}
 .citation pre {
   margin: 0;
   padding: clamp(14px, 2.1vw, 28px);
@@ -641,6 +643,60 @@ footer .sun {
   width: 21px;
   height: 21px;
 }
+.contact-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(8 9 8 / 78%);
+}
+body:has(.contact-overlay:not([hidden])) {
+  overflow: hidden;
+}
+.contact-card {
+  width: min(28rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #5d5549;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 18px 64px rgb(0 0 0 / 40%);
+}
+.contact-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.contact-heading h2 {
+  font-size: 28px;
+}
+.dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.dialog-close:hover {
+  background: var(--line);
+}
+.contact-card .footer-contact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+}
+.contact-card .button {
+  color: var(--gold);
+}
 
 @media (max-width: 980px) {
   .container {
@@ -651,6 +707,13 @@ footer .sun {
   }
   .hero-copy {
     width: 55%;
+  }
+  .hero-actions {
+    gap: 7px;
+  }
+  .hero-actions .button {
+    gap: 7px;
+    padding-inline: clamp(6px, 2vw, 12px);
   }
   .showcase-list {
     grid-template-columns: repeat(2, 1fr);
@@ -855,6 +918,18 @@ footer .sun {
   }
   .head-inner nav .nav-paper {
     padding-left: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-actions {
+    gap: 4px;
+  }
+  .hero-actions .button {
+    padding-inline: 1.5vw;
+    font-size: clamp(12px, 3.3vw, 13px);
+  }
+  .hero-actions [aria-hidden] {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
