@@ -127,7 +127,7 @@ h3 {
 .head-inner nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(14px, 3vw, 32px);
 }
 .head-inner nav a,
 .back-to-top {
@@ -143,6 +143,9 @@ footer a:hover {
 .head-inner nav .nav-paper {
   padding-left: 28px;
   background: linear-gradient(var(--line), var(--line)) left center / 1px 1.25em no-repeat;
+}
+.nav-paper .doc-icon {
+  color: var(--gold);
 }
 .icon-link {
   display: inline-flex;
@@ -636,6 +639,13 @@ footer {
 .footer-inner {
   padding-block: 12px;
 }
+footer .copyright {
+  display: block;
+  padding: 8px 14px;
+  color: var(--muted);
+  font: 12px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
 footer .brand {
   font-size: 22px;
 }
@@ -906,7 +916,7 @@ body:has(.contact-overlay:not([hidden])) {
     font-size: 10px;
   }
 }
-@media (max-width: 460px) {
+@media (max-width: 550px) {
   .head-inner {
     flex-direction: column;
     padding-top: 10px;
@@ -918,6 +928,21 @@ body:has(.contact-overlay:not([hidden])) {
   }
   .head-inner nav .nav-paper {
     padding-left: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .head-inner nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    text-align: center;
+  }
+  .head-inner nav .icon-link {
+    justify-content: center;
+  }
+  .head-inner nav .nav-paper {
+    padding-left: 0;
+    background: none;
   }
 }
 @media (max-width: 420px) {

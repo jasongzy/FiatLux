@@ -185,7 +185,10 @@ function initContact() {
     (open ? close : trigger).focus({ preventScroll: true });
   }
 
-  trigger.addEventListener("click", () => setOpen(true));
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    setOpen(true);
+  });
   close.addEventListener("click", () => setOpen(false));
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) setOpen(false);
@@ -199,7 +202,6 @@ function initContact() {
       (event.shiftKey ? email : close).focus();
     }
   });
-  trigger.hidden = false;
 }
 
 const projectVideo = document.querySelector("#project-video");
